@@ -142,16 +142,11 @@ button {
 }
 
 .gradient-text {
-  background: linear-gradient(96deg, var(--brand-600) 0%, var(--accent-600) 34%, var(--accent-500) 58%, #c98a1b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-600);
 }
 
 [data-theme="dark"] .gradient-text {
-  background: linear-gradient(96deg, #7dd3fc 0%, var(--accent-400) 40%, #a5e8ff 62%, #fcd34d 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: var(--accent-400);
 }
 
 /* ---------- 3. Ambient background: grid → vignette ---------- */
@@ -176,14 +171,11 @@ button {
   mask-image: radial-gradient(ellipse 74% 70% at 50% 44%, #000 0%, #000 34%, transparent 74%);
 }
 
-/* Layer 2 — vignette to settle the edges */
+/* Layer 2 — vignette to settle the edges (solid, no gradient) */
 .bg__vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 88% 84% at 50% 46%,
-      transparent 38%,
-      color-mix(in srgb, var(--bg) 62%, transparent) 78%,
-      var(--bg) 100%);
+  box-shadow: inset 0 0 120px 20px color-mix(in srgb, var(--bg) 70%, transparent);
 }
 
 .noise {
@@ -208,7 +200,7 @@ button {
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--accent-500), var(--gold-400));
+  background: var(--accent-500);
   box-shadow: 0 0 12px var(--accent-500);
 }
 
@@ -302,7 +294,7 @@ body.has-cursor .cursor-dot {
   border-radius: 12px;
   font-size: 0.85rem;
   color: #fff;
-  background: linear-gradient(135deg, var(--brand-700), var(--accent-500));
+  background: var(--brand-600);
   box-shadow: 0 8px 20px -8px var(--accent-500);
   transition: transform 0.4s var(--ease-spring);
 }
@@ -361,7 +353,7 @@ body.has-cursor .cursor-dot {
 
 .nav__link.is-active {
   color: #fff;
-  background: linear-gradient(120deg, var(--brand-700), var(--accent-600));
+  background: var(--brand-700);
   box-shadow: 0 10px 24px -12px var(--accent-600);
 }
 
@@ -553,7 +545,7 @@ body.has-cursor .cursor-dot {
 
 .btn--primary {
   color: #fff;
-  background: linear-gradient(120deg, var(--brand-700), var(--accent-600));
+  background: var(--brand-700);
   box-shadow: 0 16px 34px -18px var(--accent-600);
 }
 
@@ -562,7 +554,7 @@ body.has-cursor .cursor-dot {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(120deg, var(--accent-500), var(--gold-400));
+  background: var(--accent-600);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -966,7 +958,7 @@ body.has-cursor .cursor-dot {
   height: 3px;
   margin-top: 1.3rem;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--accent-500), var(--gold-400));
+  background: var(--accent-500);
   transform-origin: left;
 }
 
@@ -1006,8 +998,8 @@ body.has-cursor .cursor-dot {
 .photo-frame__glow {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(7, 32, 43, 0.55), transparent 55%);
-  opacity: 0.85;
+  /* solid tint instead of a gradient */
+  background: rgba(7, 32, 43, 0.22);
   pointer-events: none;
 }
 
@@ -1069,7 +1061,7 @@ body.has-cursor .cursor-dot {
   width: 100%;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent-500), var(--gold-400));
+  background: var(--accent-500);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.6s var(--ease-out) 0.2s;
@@ -1156,7 +1148,7 @@ body.has-cursor .cursor-dot {
   border-radius: 9px;
   font-size: 0.8rem;
   color: #fff;
-  background: linear-gradient(135deg, var(--brand-700), var(--accent-500));
+  background: var(--brand-600);
   flex-shrink: 0;
 }
 
@@ -1210,7 +1202,7 @@ body.has-cursor .cursor-dot {
   content: "";
   position: absolute;
   inset: -40% 40% 60% -40%;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.28), transparent 65%);
+  background: rgba(14, 165, 233, 0.12);
   opacity: 0;
   transition: opacity 0.5s ease;
   pointer-events: none;
@@ -1269,7 +1261,7 @@ body.has-cursor .cursor-dot {
   height: 100%;
   width: 0;
   border-radius: 99px;
-  background: linear-gradient(90deg, var(--accent-500), var(--gold-400));
+  background: var(--accent-500);
 }
 
 .is-visible .meter span {
@@ -1367,8 +1359,8 @@ body.has-cursor .cursor-dot {
   bottom: 6px;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(to bottom, var(--accent-500), var(--gold-400), transparent);
-  opacity: 0.5;
+  background: var(--accent-500);
+  opacity: 0.35;
 }
 
 .timeline__item {
@@ -1512,7 +1504,7 @@ body.has-cursor .cursor-dot {
   border-radius: 12px;
   flex-shrink: 0;
   color: #fff;
-  background: linear-gradient(135deg, var(--brand-700), var(--accent-500));
+  background: var(--brand-600);
   box-shadow: 0 10px 22px -12px var(--accent-500);
   transition: transform 0.4s var(--ease-spring);
 }
@@ -1633,7 +1625,7 @@ body.has-cursor .cursor-dot {
   width: 100%;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, var(--accent-500), var(--gold-400));
+  background: var(--accent-500);
   transition: transform 0.45s var(--ease-out);
 }
 
@@ -1740,7 +1732,7 @@ body.has-cursor .cursor-dot {
   height: 46px;
   border-radius: 14px;
   color: #fff;
-  background: linear-gradient(135deg, var(--brand-700), var(--accent-600));
+  background: var(--brand-700);
   box-shadow: 0 16px 30px -14px var(--accent-600);
   opacity: 0;
   visibility: hidden;
