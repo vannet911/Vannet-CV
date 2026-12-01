@@ -1419,18 +1419,35 @@ body.has-cursor .cursor-dot {
   grid-column: 1 / -1;
 }
 
-.job__block h4 {
+/* summary row: icon + title (+ count/chevron in accordion mode) */
+.job__block__summary {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: 0.75rem;
+  list-style: none;
+  cursor: default;
+}
+
+.job__block__summary::-webkit-details-marker {
+  display: none;
+}
+
+.job__block__summary::marker {
+  content: "";
+}
+
+.job__block h4 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 0.94rem;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--text);
 }
 
-.job__block h4 i {
+.job__block__icon {
   display: grid;
   place-items: center;
   width: 28px;
@@ -1442,9 +1459,18 @@ body.has-cursor .cursor-dot {
   background: var(--brand-600);
 }
 
+/* count + chevron belong to the accordion layout only */
+.job__block__meta {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
 .job__block ul {
   display: grid;
   gap: 0.45rem;
+  margin-top: 0.75rem;
   padding-left: 1.05rem;
   list-style: disc;
 }
@@ -1457,6 +1483,102 @@ body.has-cursor .cursor-dot {
 
 .job__block li::marker {
   color: var(--accent-500);
+}
+
+/* ---------- Experience variant: accordion ---------- */
+[data-variant="accordion"] .job__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+[data-variant="accordion"] .job__block {
+  padding: 0;
+  overflow: hidden;
+}
+
+[data-variant="accordion"] .job__block:hover {
+  transform: none;
+}
+
+[data-variant="accordion"] .job__block--wide {
+  grid-column: auto;
+}
+
+[data-variant="accordion"] .job__block__summary {
+  cursor: pointer;
+  padding: 0.95rem 1.1rem;
+  user-select: none;
+  transition: background 0.3s ease;
+}
+
+[data-variant="accordion"] .job__block__summary:hover {
+  background: color-mix(in srgb, var(--accent-500) 7%, transparent);
+}
+
+[data-variant="accordion"] .job__block__summary:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: -3px;
+}
+
+[data-variant="accordion"] .job__block__meta {
+  display: inline-flex;
+}
+
+.job__block__count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 0.4rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-600);
+  background: color-mix(in srgb, var(--accent-500) 14%, transparent);
+}
+
+[data-theme="dark"] .job__block__count {
+  color: var(--accent-400);
+}
+
+.job__block__chevron {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  transition: transform 0.35s var(--ease-out), color 0.3s;
+}
+
+[data-variant="accordion"] .job__block[open] .job__block__chevron {
+  transform: rotate(180deg);
+  color: var(--accent-600);
+}
+
+[data-theme="dark"] [data-variant="accordion"] .job__block[open] .job__block__chevron {
+  color: var(--accent-400);
+}
+
+[data-variant="accordion"] .job__block[open] {
+  border-color: color-mix(in srgb, var(--accent-500) 45%, var(--line));
+}
+
+[data-variant="accordion"] .job__block ul {
+  margin-top: 0;
+  padding: 0 1.1rem 1.05rem 1.1rem;
+  padding-left: 2.45rem;
+  animation: job-expand 0.32s var(--ease-out);
+}
+
+@keyframes job-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- 12. Education timeline ---------- */

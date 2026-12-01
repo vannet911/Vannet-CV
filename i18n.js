@@ -90,7 +90,7 @@
       'exp.b3i2': 'Test APIs using Postman and other tooling.',
       'exp.b3i3': 'Conduct SIT/UAT and ensure production readiness.',
       'exp.b3i4': 'Monitor callbacks, timeouts, duplicates and payment statuses.',
-      'exp.b4': 'B2B &amp; Banking Partners',
+      'exp.b4': 'B2B & Banking Partners',
       'exp.b4i1': 'Coordinate with banks, billers and merchants.',
       'exp.b4i2': 'Track agreements, access requirements and milestones.',
       'exp.b4i3': 'Prepare presentations, minutes and follow-up emails.',

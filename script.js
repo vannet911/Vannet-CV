@@ -338,7 +338,39 @@
   }
 
   /* ----------------------------------------------------------
-     9. Hero parallax (subtle, pointer-driven)
+     9. Experience blocks (duty counts + variant switching)
+     ---------------------------------------------------------- */
+  const experience = $('#experience');
+  const jobBlocks = $$('#experience .job__block');
+
+  // show how many duties sit in each collapsed block
+  jobBlocks.forEach((block) => {
+    const count = block.querySelectorAll('li').length;
+    const slot = block.querySelector('.job__block__count');
+    if (slot) slot.textContent = count;
+  });
+
+  // The section ships with data-variant="grid". Change that attribute to
+  // "accordion" to switch layouts — no other edit needed.
+  const setExperienceVariant = (variant) => {
+    if (!experience) return;
+    experience.dataset.variant = variant === 'accordion' ? 'accordion' : 'grid';
+
+    // grid mode shows everything; accordion starts collapsed except the first
+    jobBlocks.forEach((block, i) => {
+      if (experience.dataset.variant === 'accordion') {
+        block.open = i === 0;
+      } else {
+        block.open = true;
+      }
+    });
+  };
+
+  setExperienceVariant(experience?.dataset.variant || 'grid');
+  window.CV_setExperienceVariant = setExperienceVariant;
+
+  /* ----------------------------------------------------------
+     10. Hero parallax (subtle, pointer-driven)
      ---------------------------------------------------------- */
   if (!prefersReduced && !isTouch) {
     const visual = $('.hero__visual');
@@ -362,7 +394,7 @@
   }
 
   /* ----------------------------------------------------------
-     10. Contact form
+     11. Contact form
      ---------------------------------------------------------- */
 
   // How messages are delivered.
@@ -511,7 +543,7 @@
   }
 
   /* ----------------------------------------------------------
-     11. Reduced-motion listener
+     12. Reduced-motion listener
      ---------------------------------------------------------- */
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
     if (e.matches) revealEls.forEach((el) => el.classList.add('is-visible'));
