@@ -382,32 +382,12 @@
     opacity: 1 !important;
     transform: none !important;
   }
-
-  .cursor,
-  .cursor-dot {
-    display: none;
-  }
-}
-
-@media (hover: none) {
-
-  .cursor,
-  .cursor-dot {
-    display: none;
-  }
-}
-
-/* hide custom cursor on touch + when JS off */
-body:not(.has-cursor) {
-  cursor: auto;
 }
 
 @media print {
   .nav,
   .bg,
   .noise,
-  .cursor,
-  .cursor-dot,
   .progress-bar,
   .to-top,
   .scroll-hint,

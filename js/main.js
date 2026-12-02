@@ -7,7 +7,7 @@ import { initTheme } from './modules/theme.js';
 import { initReveals } from './modules/reveals.js';
 import { initNavigation } from './modules/navigation.js';
 import { initCounters } from './modules/counters.js';
-import { initTilt, initCustomCursor } from './modules/motion.js';
+import { initTilt } from './modules/motion.js';
 import { initExperience } from './modules/experience.js';
 import { initHome } from './pages/home.js';
 
@@ -24,7 +24,6 @@ const boot = () => {
   // 4. home-page behaviour (typed headline, counters, parallax, form)
   initCounters();
   initTilt();
-  initCustomCursor();
   initExperience();
   initHome({ revealAll });
 };
