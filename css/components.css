@@ -186,8 +186,10 @@
 .lang-toggle {
   position: relative;
   width: auto;
-  min-width: 42px;
-  padding-inline: 0.62rem;
+  /* Wide enough for the longest label ("English"). Without this the button
+     resizes by ~28px when the language changes, shifting the nav bar. */
+  min-width: 94px;
+  padding-inline: 0.625rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -268,7 +270,12 @@
   }
 
   .lang-toggle {
-    padding-inline: 0.55rem;
+    /* flag-only, so collapse back to a compact square and drop the
+       width reservation that exists purely for the text label */
+    min-width: 0;
+    width: 38px;
+    height: 38px;
+    padding-inline: 0;
   }
 }
 
