@@ -1,0 +1,28 @@
+/* ============================================================
+   SONY Vannet — CV / Portfolio
+   Main stylesheet — imports every layer in cascade order.
+   ============================================================
+
+   Load order matters. Tokens must come first so every later file can
+   reference the custom properties; responsive overrides must come last
+   so the media queries win over the base rules they adjust.
+   ============================================================ */
+
+/* 1. Foundations */
+@import url("variables.css");
+@import url("reset.css");
+
+/* 2. Structure */
+@import url("layout.css");
+@import url("components.css");
+
+/* 3. Sections */
+@import url("pages/home.css");
+@import url("pages/about.css");
+@import url("pages/skills.css");
+@import url("pages/experience.css");
+@import url("pages/education.css");
+@import url("pages/contact.css");
+
+/* 4. Overrides — must stay last */
+@import url("responsive.css");

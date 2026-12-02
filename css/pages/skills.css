@@ -1,0 +1,169 @@
+/* ============================================================
+   SONY Vannet — CV / Portfolio
+   Page: skills
+   ============================================================ */
+
+/* ---------- 10. Skills ---------- */
+.skill__group+.skill__group {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.skill__label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.skill__label > span:first-child {
+  flex-shrink: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-500);
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.skill-card {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease, border-color 0.4s;
+}
+
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% 40% 60% -40%;
+  background: rgba(14, 165, 233, 0.12);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.skill-card:hover {
+  border-color: var(--accent-500);
+  box-shadow: var(--shadow-lg);
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+}
+
+.skill-card__icon {
+  display: grid;
+  place-items: center;
+  height: 86px;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.skill-card__icon img {
+  max-height: 62px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.skill-card:hover .skill-card__icon img {
+  transform: scale(1.14) rotate(-4deg);
+}
+
+.skill-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.skill-card p {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+}
+
+.meter {
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: var(--accent-500);
+}
+
+.is-visible .meter span {
+  width: var(--level);
+  transition: width 1.3s var(--ease-out) 0.25s;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: clamp(0.85rem, 1.6vw, 1.2rem);
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.4rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.4s var(--ease-spring), border-color 0.35s, box-shadow 0.35s;
+}
+
+.tool:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--accent-500);
+  box-shadow: var(--shadow-md);
+}
+
+.tool img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(0.5);
+  opacity: 0.9;
+  transition: filter 0.4s ease, transform 0.4s var(--ease-spring), opacity 0.4s;
+}
+
+.tool:hover img {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.tool span {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+

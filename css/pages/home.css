@@ -1,0 +1,321 @@
+/* ============================================================
+   SONY Vannet — CV / Portfolio
+   Page: home / hero
+   ============================================================ */
+
+/* ---------- 7. Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-h) + clamp(2rem, 6vw, 4rem)) 0 clamp(4rem, 8vw, 6rem);
+  /* decorative rings/chips are intentionally wider than the card */
+  overflow-x: clip;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.95rem;
+  margin-bottom: 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid #22c55e;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.7rem;
+}
+
+.hero__title .line {
+  display: block;
+}
+
+.hero__role {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.6vw, 1.65rem);
+  font-weight: 600;
+  color: var(--text-soft);
+  min-height: 2.2em;
+  margin-bottom: 1rem;
+}
+
+.typed {
+  color: var(--accent-600);
+}
+
+[data-theme="dark"] .typed {
+  color: var(--accent-400);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero__lead {
+  max-width: 54ch;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  color: var(--text-soft);
+  margin-bottom: 2rem;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2.6rem;
+}
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.2rem, 4vw, 2.6rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero__stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.hero__stats strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+
+.hero__stats span {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* hero visual */
+.hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  /* the rings + chips are positioned outside the card — keep them from
+     widening the document on narrow screens */
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hero__card {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-lg);
+  animation: float 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.hero__card img {
+  border-radius: var(--radius);
+  width: 100%;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.orb-ring {
+  position: absolute;
+  width: 118%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed var(--line-strong);
+  animation: spin 40s linear infinite;
+  pointer-events: none;
+}
+
+.orb-ring--2 {
+  width: 92%;
+  border-style: solid;
+  border-color: var(--line);
+  animation-direction: reverse;
+  animation-duration: 28s;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.float-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  animation: float 5.5s ease-in-out infinite;
+}
+
+.float-chip i {
+  color: var(--accent-500);
+}
+
+.float-chip--1 {
+  top: 8%;
+  left: -6%;
+  animation-delay: -1s;
+}
+
+.float-chip--2 {
+  top: 50%;
+  right: -8%;
+  animation-delay: -2.4s;
+}
+
+.float-chip--3 {
+  bottom: -7%;
+  left: 6%;
+  animation-delay: -3.6s;
+}
+
+.float-chip--4 {
+  top: 14%;
+  right: -6%;
+  animation-delay: -4.8s;
+}
+
+/* scroll hint */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.scroll-hint__mouse {
+  width: 24px;
+  height: 38px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  justify-items: center;
+  padding-top: 7px;
+}
+
+.scroll-hint__mouse span {
+  width: 3px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent-500);
+  animation: wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+

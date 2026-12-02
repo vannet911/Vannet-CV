@@ -1,0 +1,77 @@
+/* ============================================================
+   SONY Vannet — CV / Portfolio
+   Design tokens: colour, type, spacing, motion, radii
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* brand */
+  --brand-900: #07202b;
+  --brand-800: #0e2f3f;
+  --brand-700: #14415a;
+  --brand-600: #1b5a7a;
+  --accent-400: #38bdf8;
+  --accent-500: #0ea5e9;
+  --accent-600: #0284c7;
+  --gold-400: #e8b04b;
+
+  /* surfaces (light) */
+  --bg: #f6f8fb;
+  --bg-alt: #ffffff;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-solid: #ffffff;
+  --line: rgba(14, 47, 63, 0.12);
+  --line-strong: rgba(14, 47, 63, 0.22);
+
+  /* text */
+  --text: #0b2330;
+  --text-soft: #4a6472;
+  --text-dim: #78909c;
+  --on-brand: #f2f7fa;
+
+  /* effects */
+  --shadow-sm: 0 2px 8px rgba(9, 34, 47, 0.06);
+  --shadow-md: 0 12px 30px -12px rgba(9, 34, 47, 0.18);
+  --shadow-lg: 0 30px 70px -30px rgba(9, 34, 47, 0.35);
+  --shadow-glow: 0 0 60px -12px rgba(14, 165, 233, 0.5);
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur: 0.6s;
+
+  /* layout */
+  --maxw: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --nav-h: 74px;
+
+  /* background grid */
+  --grid-line: rgba(14, 47, 63, 0.075);
+
+  --font-display: "Space Grotesk", "Kantumruy Pro", system-ui, sans-serif;
+  --font-body: "Kantumruy Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #071319;
+  --bg-alt: #0b1e28;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-solid: #0f2833;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+
+  --text: #eaf3f8;
+  --text-soft: #a8bfcc;
+  --text-dim: #7b95a3;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 34px 80px -34px rgba(0, 0, 0, 0.85);
+
+  /* background grid */
+  --grid-line: rgba(148, 209, 235, 0.085);
+}
+

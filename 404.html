@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found — SONY Vannet</title>
+  <link rel="icon" type="image/x-icon" href="/assets/icons/Profile.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+
+  <style>
+    .notfound {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .notfound__code {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 18vw, 9rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent-600);
+    }
+
+    [data-theme="dark"] .notfound__code {
+      color: var(--accent-400);
+    }
+
+    .notfound h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      margin: 0.6rem 0 0.8rem;
+      color: var(--text);
+    }
+
+    .notfound p {
+      max-width: 44ch;
+      margin: 0 auto 2rem;
+      color: var(--text-soft);
+      line-height: 1.7;
+    }
+
+    .notfound__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg__grid"></div>
+    <div class="bg__vignette"></div>
+  </div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="notfound">
+    <div>
+      <p class="notfound__code">404</p>
+      <h1>This page doesn't exist</h1>
+      <p>
+        The link may be broken, or the page may have moved. Everything on this site
+        lives on a single page — try one of these instead.
+      </p>
+      <div class="notfound__actions">
+        <a href="/" class="btn btn--primary">Back to home <i class="fas fa-arrow-right"></i></a>
+        <a href="/#contact" class="btn btn--ghost">Get in touch <i class="fas fa-paper-plane"></i></a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

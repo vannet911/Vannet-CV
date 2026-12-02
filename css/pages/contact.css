@@ -1,0 +1,233 @@
+/* ============================================================
+   SONY Vannet — CV / Portfolio
+   Page: contact
+   ============================================================ */
+
+/* ---------- 13. Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(430px, 100%);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.contact__lead {
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  color: var(--text-soft);
+  margin-bottom: 2rem;
+  max-width: 46ch;
+}
+
+.contact-list {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.96rem;
+  color: var(--text-soft);
+}
+
+.contact-list a {
+  transition: color 0.3s;
+}
+
+.contact-list a:hover {
+  color: var(--accent-600);
+}
+
+.contact-list__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  color: #fff;
+  background: var(--brand-600);
+  box-shadow: 0 10px 22px -12px var(--accent-500);
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.contact-list li:hover .contact-list__icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.socials {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s var(--ease-spring), border-color 0.3s, box-shadow 0.3s;
+}
+
+.social img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.social:hover {
+  transform: translateY(-6px) scale(1.06);
+  border-color: var(--accent-500);
+  box-shadow: var(--shadow-md);
+}
+
+/* form */
+.form {
+  width: 100%;
+  max-width: 430px;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-md);
+}
+
+.field {
+  position: relative;
+  margin-bottom: 0.85rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 1.1rem 0.85rem 0.42rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.field textarea {
+  resize: vertical;
+  height: 88px;
+  min-height: 72px;
+  line-height: 1.5;
+}
+
+.field label {
+  position: absolute;
+  left: 0.85rem;
+  top: 0.85rem;
+  font-size: 0.86rem;
+  color: var(--text-dim);
+  pointer-events: none;
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out), color 0.3s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent-500);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.field input:focus+label,
+.field textarea:focus+label,
+.field input:not(:placeholder-shown)+label,
+.field textarea:not(:placeholder-shown)+label {
+  transform: translateY(-0.68rem) scale(0.78);
+  color: var(--accent-600);
+}
+
+[data-theme="dark"] {
+
+  .field input:focus+label,
+  .field textarea:focus+label,
+  .field input:not(:placeholder-shown)+label,
+  .field textarea:not(:placeholder-shown)+label {
+    color: var(--accent-400);
+  }
+}
+
+.field__line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--accent-500);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.field:focus-within .field__line {
+  transform: scaleX(1);
+}
+
+.error {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #e5484d;
+}
+
+.field.has-error input,
+.field.has-error textarea {
+  border-color: #e5484d;
+}
+
+.field.has-error .error {
+  display: block;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.form__note {
+  margin-top: 0.9rem;
+  font-size: 0.86rem;
+  color: #16a34a;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.form__note.is-shown {
+  opacity: 1;
+}
+
+.form__note[data-kind="error"] {
+  color: #e5484d;
+}
+
+.form button[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+

@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0e2f3f" />
   <title>SONY Vannet — Junior Developer</title>
 
-  <link rel="icon" type="image/x-icon" href="./assets/Profile.ico" />
+  <link rel="icon" type="image/x-icon" href="./assets/icons/Profile.ico" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <link rel="stylesheet" href="style.css?v=20261130" />
+  <link rel="stylesheet" href="css/main.css?v=20261202g" />
 </head>
 
 <body>
@@ -139,8 +139,9 @@
           </p>
 
           <p class="hero__lead" data-reveal data-i18n="hero.lead">
-            A junior developer from Phnom Penh, Cambodia — building clean, accessible and
-            delightfully animated interfaces with HTML, CSS, JavaScript and C#.
+            Product engineer in Phnom Penh, Cambodia — four years across payment API integration,
+            transaction reconciliation, software support and B2B banking partnerships, now working on
+            the payment unit from discovery through to release.
           </p>
 
           <div class="hero__cta" data-reveal>
@@ -155,14 +156,14 @@
           <ul class="hero__stats" data-reveal>
             <li>
               <strong data-count="4">0</strong>
-              <span data-i18n="hero.stat1">Certifications</span>
+              <span data-i18n="hero.stat1">Certificates</span>
             </li>
             <li>
-              <strong data-count="8" data-suffix="+">0</strong>
-              <span data-i18n="hero.stat2">Technologies</span>
+              <strong data-count="4" data-suffix-key="hero.stat2suffix">0</strong>
+              <span data-i18n="hero.stat2">Experience</span>
             </li>
             <li>
-              <strong data-count="2025">0</strong>
+              <strong data-count="2024">0</strong>
               <span data-i18n="hero.stat3">Graduated</span>
             </li>
           </ul>
@@ -172,11 +173,15 @@
           <div class="orb-ring"></div>
           <div class="orb-ring orb-ring--2"></div>
           <div class="hero__card">
-            <img src="./assets/Presentation.png" alt="Illustration of Vannet working at a desk" width="685"
+            <img src="./assets/images/Presentation.png" alt="Illustration of Vannet working at a desk" width="685"
               height="685" data-i18n-alt="hero.photoAlt" />
-            <span class="float-chip float-chip--1"><i class="fas fa-code"></i> Front-end</span>
+            <span class="float-chip float-chip--1"><i class="fas fa-plug-circle-bolt"></i> <span
+                data-i18n="chip.api">Payment API</span></span>
             <span class="float-chip float-chip--2"><i class="fas fa-database"></i> SQL</span>
-            <span class="float-chip float-chip--3"><i class="fas fa-hashtag"></i> C#</span>
+            <span class="float-chip float-chip--3"><i class="fas fa-handshake"></i> <span
+                data-i18n="chip.b2b">B2B &amp; Banking</span></span>
+            <span class="float-chip float-chip--4"><i class="fas fa-headset"></i> <span
+                data-i18n="chip.support">Software Support</span></span>
           </div>
         </div>
       </div>
@@ -201,7 +206,7 @@
         <div class="about">
           <div class="about__media" data-reveal>
             <div class="photo-frame" data-tilt>
-              <img src="./assets/MyPhoto-opt.jpg" alt="Portrait of SONY Vannet" width="1029" height="1100"
+              <img src="./assets/images/MyPhoto-opt.jpg" alt="Portrait of SONY Vannet" width="1029" height="1100"
                 loading="lazy" data-i18n-alt="about.photoAlt" />
               <div class="photo-frame__glow"></div>
             </div>
@@ -245,8 +250,26 @@
                   internet</span></li>
               <li data-reveal><i class="fas fa-microchip"></i> <span data-i18n="about.i2">Learning new
                   technology</span></li>
+              <li data-reveal><i class="fas fa-people-group"></i> <span data-i18n="about.i4">Working and discussing in
+                  groups</span></li>
+              <li data-reveal><i class="fas fa-book-open"></i> <span data-i18n="about.i5">Reading books and
+                  newspapers</span></li>
               <li data-reveal><i class="fas fa-guitar"></i> <span data-i18n="about.i3">Listening to music &amp; playing
                   guitar</span></li>
+            </ul>
+
+            <h3 class="about__subtitle" data-reveal data-i18n="about.langs">Languages</h3>
+            <ul class="lang-list" data-reveal>
+              <li>
+                <span class="lang-list__name" data-i18n="lang.khmer">Khmer</span>
+                <span class="lang-list__level" data-i18n="lang.native">Native</span>
+                <span class="lang-list__bar"><span style="--lvl: 100%"></span></span>
+              </li>
+              <li>
+                <span class="lang-list__name" data-i18n="lang.english">English</span>
+                <span class="lang-list__level" data-i18n="lang.good">Good</span>
+                <span class="lang-list__bar"><span style="--lvl: 70%"></span></span>
+              </li>
             </ul>
           </div>
         </div>
@@ -264,54 +287,116 @@
           <p class="section__rule" data-reveal></p>
         </header>
 
+        <!-- Payments & integration -->
         <div class="skill__group">
-          <h3 class="skill__label" data-reveal><span></span> <span data-i18n="skill.prog">Programming
-              languages</span></h3>
+          <h3 class="skill__label" data-reveal><span></span> <span data-i18n="skill.g1">Payments &amp; integration</span>
+          </h3>
           <div class="skill-grid">
             <article class="skill-card" data-reveal data-tilt>
-              <div class="skill-card__icon"><img src="./assets/HTML.png" alt="" loading="lazy" /></div>
-              <h4>HTML</h4>
-              <p data-i18n="skill.d1">Semantic, accessible markup</p>
-              <div class="meter"><span style="--level: 90%"></span></div>
+              <div class="skill-card__icon"><i class="fas fa-plug-circle-bolt"></i></div>
+              <h4 data-i18n="skill.s1">Payment API integration</h4>
+              <p data-i18n="skill.s1d">Specs, SIT/UAT, callbacks, timeouts, duplicate handling</p>
+              <span class="level level--advanced" data-i18n="level.advanced">Advanced</span>
             </article>
             <article class="skill-card" data-reveal data-tilt>
-              <div class="skill-card__icon"><img src="./assets/CSS.png" alt="" loading="lazy" /></div>
-              <h4>CSS</h4>
-              <p data-i18n="skill.d2">Responsive layouts &amp; animation</p>
-              <div class="meter"><span style="--level: 85%"></span></div>
+              <div class="skill-card__icon"><i class="fas fa-scale-balanced"></i></div>
+              <h4 data-i18n="skill.s2">Reconciliation</h4>
+              <p data-i18n="skill.s2d">Transaction matching, discrepancy tracking, daily reporting</p>
+              <span class="level level--advanced" data-i18n="level.advanced">Advanced</span>
             </article>
             <article class="skill-card" data-reveal data-tilt>
-              <div class="skill-card__icon"><img src="./assets/JavaScript.png" alt="" loading="lazy" /></div>
-              <h4>JavaScript</h4>
-              <p data-i18n="skill.d3">Interactive, dynamic interfaces</p>
-              <div class="meter"><span style="--level: 75%"></span></div>
+              <div class="skill-card__icon"><i class="fas fa-vial-circle-check"></i></div>
+              <h4 data-i18n="skill.s3">Testing &amp; release</h4>
+              <p data-i18n="skill.s3d">SIT/UAT, regression, production readiness</p>
+              <span class="level level--advanced" data-i18n="level.advanced">Advanced</span>
             </article>
             <article class="skill-card" data-reveal data-tilt>
-              <div class="skill-card__icon"><img src="./assets/CSharp.png" alt="" loading="lazy" /></div>
-              <h4>C#</h4>
-              <p data-i18n="skill.d4">OOP &amp; database fundamentals</p>
-              <div class="meter"><span style="--level: 70%"></span></div>
+              <div class="skill-card__icon"><i class="fas fa-handshake"></i></div>
+              <h4 data-i18n="skill.s4">Partner coordination</h4>
+              <p data-i18n="skill.s4d">Banks, billers, merchants; agreements and milestones</p>
+              <span class="level level--proficient" data-i18n="level.proficient">Proficient</span>
             </article>
           </div>
         </div>
 
+        <!-- Engineering -->
+        <div class="skill__group">
+          <h3 class="skill__label" data-reveal><span></span> <span data-i18n="skill.g2">Engineering</span></h3>
+          <div class="skill-grid">
+            <article class="skill-card" data-reveal data-tilt>
+              <div class="skill-card__icon"><img src="./assets/icons/SQLMS.png" alt="" loading="lazy" /></div>
+              <h4>SQL</h4>
+              <p data-i18n="skill.s5d">Queries, data checks, automation</p>
+              <span class="level level--proficient" data-i18n="level.proficient">Proficient</span>
+            </article>
+            <article class="skill-card" data-reveal data-tilt>
+              <div class="skill-card__icon"><img src="./assets/icons/HTML.png" alt="" loading="lazy" /></div>
+              <h4>HTML</h4>
+              <p data-i18n="skill.d1">Semantic, accessible markup</p>
+              <span class="level level--proficient" data-i18n="level.proficient">Proficient</span>
+            </article>
+            <article class="skill-card" data-reveal data-tilt>
+              <div class="skill-card__icon"><img src="./assets/icons/CSS.png" alt="" loading="lazy" /></div>
+              <h4>CSS</h4>
+              <p data-i18n="skill.d2">Responsive layouts &amp; animation</p>
+              <span class="level level--proficient" data-i18n="level.proficient">Proficient</span>
+            </article>
+            <article class="skill-card" data-reveal data-tilt>
+              <div class="skill-card__icon"><img src="./assets/icons/JavaScript.png" alt="" loading="lazy" /></div>
+              <h4>JavaScript</h4>
+              <p data-i18n="skill.d3">Interactive, dynamic interfaces</p>
+              <span class="level level--working" data-i18n="level.working">Working</span>
+            </article>
+            <article class="skill-card" data-reveal data-tilt>
+              <div class="skill-card__icon"><img src="./assets/icons/CSharp.png" alt="" loading="lazy" /></div>
+              <h4>C#</h4>
+              <p data-i18n="skill.d4">OOP &amp; database fundamentals</p>
+              <span class="level level--working" data-i18n="level.working">Working</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Professional -->
+        <div class="skill__group">
+          <h3 class="skill__label" data-reveal><span></span> <span data-i18n="skill.g3">Professional</span></h3>
+          <div class="chips chips--wide">
+            <span class="chip" data-reveal><i class="fas fa-triangle-exclamation"></i> <span
+                data-i18n="skill.p1">Incident management</span></span>
+            <span class="chip" data-reveal><i class="fas fa-magnifying-glass-chart"></i> <span
+                data-i18n="skill.p2">Root-cause follow-up</span></span>
+            <span class="chip" data-reveal><i class="fas fa-file-lines"></i> <span data-i18n="skill.p3">SOPs &amp;
+                documentation</span></span>
+            <span class="chip" data-reveal><i class="fas fa-list-check"></i> <span
+                data-i18n="skill.p4">Requirements review</span></span>
+            <span class="chip" data-reveal><i class="fas fa-people-group"></i> <span
+                data-i18n="skill.p5">Cross-team collaboration</span></span>
+            <span class="chip" data-reveal><i class="fas fa-comments"></i> <span data-i18n="skill.p6">Stakeholder
+                communication</span></span>
+            <span class="chip" data-reveal><i class="fas fa-pen-nib"></i> <span data-i18n="skill.p7">Technical
+                writing</span></span>
+            <span class="chip" data-reveal><i class="fas fa-route"></i> <span data-i18n="skill.p8">Product delivery
+                cycle</span></span>
+          </div>
+        </div>
+
+        <!-- Tools -->
         <div class="skill__group">
           <h3 class="skill__label" data-reveal><span></span> <span data-i18n="skill.tools">Tools I use</span></h3>
           <div class="tool-grid">
             <div class="tool" data-reveal>
-              <img src="./assets/VSCode.png" alt="" loading="lazy" />
-              <span>VS Code</span>
-            </div>
-            <div class="tool" data-reveal>
-              <img src="./assets/SQLMS.png" alt="" loading="lazy" />
-              <span data-i18n="skill.tool2">SQL Server</span>
-            </div>
-            <div class="tool" data-reveal>
-              <img src="./assets/Postman.png" alt="" loading="lazy" />
+              <img src="./assets/icons/Postman.png" alt="" loading="lazy" />
               <span>Postman</span>
             </div>
             <div class="tool" data-reveal>
-              <img src="./assets/GitHub.png" alt="" loading="lazy" />
+              <img src="./assets/icons/SQLMS.png" alt="" loading="lazy" />
+              <span data-i18n="skill.tool2">SQL Server</span>
+            </div>
+            <div class="tool" data-reveal>
+              <img src="./assets/icons/VSCode.png" alt="" loading="lazy" />
+              <span>VS Code</span>
+            </div>
+            <div class="tool" data-reveal>
+              <img src="./assets/icons/GitHub.png" alt="" loading="lazy" />
               <span>GitHub</span>
             </div>
           </div>
@@ -330,21 +415,89 @@
           <p class="section__rule" data-reveal></p>
         </header>
 
+        <p class="exp__employer" data-reveal>
+          <i class="fas fa-building"></i>
+          <span data-i18n="exp.employer">Bill24 Co., Ltd</span>
+          <span class="exp__tenure" data-i18n="exp.tenure">Jan 2023 — Present</span>
+        </p>
+
+        <!-- ---- Role 1: current ---- -->
+        <article class="job job--current" data-reveal>
+          <div class="job__head">
+            <div class="job__title">
+              <h3 data-i18n="exp.r1.role">Product Engineering — Payment Unit</h3>
+              <p class="job__company" data-i18n="exp.r1.dept">Product Engineering Department</p>
+            </div>
+            <div class="job__head-meta">
+              <span class="job__dates" data-i18n="exp.r1.dates">Nov 2026 — Present</span>
+              <span class="job__badge">
+                <span class="pulse"></span>
+                <span data-i18n="exp.current">Current</span>
+              </span>
+            </div>
+          </div>
+
+          <p class="job__summary" data-i18n="exp.r1.summary">
+            Moved from support into the product side to work on the payment unit, following a full
+            delivery cycle from discovery through to release and monitoring.
+          </p>
+
+          <ol class="flow">
+            <li class="flow__step" data-reveal>
+              <span class="flow__num">01</span>
+              <span class="flow__icon"><i class="fas fa-magnifying-glass"></i></span>
+              <h4 data-i18n="exp.r1.s1">Discover</h4>
+              <p data-i18n="exp.r1.s1d">Problem · business goal · users</p>
+            </li>
+            <li class="flow__step" data-reveal>
+              <span class="flow__num">02</span>
+              <span class="flow__icon"><i class="fas fa-list-check"></i></span>
+              <h4 data-i18n="exp.r1.s2">Define</h4>
+              <p data-i18n="exp.r1.s2d">Scope · requirements · backlog</p>
+            </li>
+            <li class="flow__step" data-reveal>
+              <span class="flow__num">03</span>
+              <span class="flow__icon"><i class="fas fa-pen-ruler"></i></span>
+              <h4 data-i18n="exp.r1.s3">Design</h4>
+              <p data-i18n="exp.r1.s3d">Journey · wireframe · prototype</p>
+            </li>
+            <li class="flow__step" data-reveal>
+              <span class="flow__num">04</span>
+              <span class="flow__icon"><i class="fas fa-code"></i></span>
+              <h4 data-i18n="exp.r1.s4">Build</h4>
+              <p data-i18n="exp.r1.s4d">Architecture · code · reviews</p>
+            </li>
+            <li class="flow__step" data-reveal>
+              <span class="flow__num">05</span>
+              <span class="flow__icon"><i class="fas fa-vial-circle-check"></i></span>
+              <h4 data-i18n="exp.r1.s5">Verify</h4>
+              <p data-i18n="exp.r1.s5d">QA · regression · UAT</p>
+            </li>
+            <li class="flow__step" data-reveal>
+              <span class="flow__num">06</span>
+              <span class="flow__icon"><i class="fas fa-rocket"></i></span>
+              <h4 data-i18n="exp.r1.s6">Release</h4>
+              <p data-i18n="exp.r1.s6d">Deploy · smoke test · monitor</p>
+            </li>
+          </ol>
+        </article>
+
+        <!-- ---- Role 2: previous ---- -->
         <article class="job" data-reveal>
           <div class="job__head">
             <div class="job__title">
-              <h3 data-i18n="exp.role">Payment Unit — Product Engineering</h3>
-              <p class="job__company" data-i18n="exp.company">Frontier Team</p>
+              <h3 data-i18n="exp.r2.role">Software Support</h3>
+              <p class="job__company" data-i18n="exp.r2.dept">Frontier &amp; Customer Loyalty Department</p>
             </div>
-            <span class="job__badge">
-              <span class="pulse"></span>
-              <span data-i18n="exp.current">Current</span>
-            </span>
+            <div class="job__head-meta">
+              <span class="job__dates" data-i18n="exp.r2.dates">Jan 2023 — Nov 2026</span>
+              <span class="job__badge job__badge--past" data-i18n="exp.r2.len">3 yrs 10 mos</span>
+            </div>
           </div>
 
           <p class="job__summary" data-i18n="exp.summary">
-            Currently in the Payment Unit as part of Product Engineering, following four years on the Frontier team
-            covering software support, reconciliation, payment API integration and B2B partner coordination.
+            Four years in the Frontier &amp; Customer Loyalty department, covering software support,
+            reconciliation, payment API integration and B2B partner coordination.
           </p>
 
           <div class="job__grid">
@@ -451,7 +604,7 @@
         <div class="edu">
           <div class="edu__aside" data-reveal>
             <div class="edu__art" data-tilt>
-              <img src="./assets/Educations-opt.jpg" alt="Education illustration" width="800" height="800"
+              <img src="./assets/images/Educations-opt.jpg" alt="Education illustration" width="800" height="800"
                 loading="lazy" data-i18n-alt="edu.artAlt" />
             </div>
           </div>
@@ -460,10 +613,12 @@
             <li class="timeline__item" data-reveal>
               <span class="timeline__dot"></span>
               <div class="timeline__card">
-                <span class="timeline__tag" data-i18n="edu.tag1">University</span>
+                <div class="timeline__top">
+                  <span class="timeline__tag" data-i18n="edu.tag1">University</span>
+                  <span class="timeline__year" data-i18n="edu.y1">2020 — 2024</span>
+                </div>
                 <h3>Royal University of Phnom Penh</h3>
-                <p data-i18n="edu.d1">Completed a bachelor's degree in Computer Science of Information Technology
-                  (IT).</p>
+                <p data-i18n="edu.d1">Bachelor's degree in Computer Science of Information Technology (IT).</p>
                 <a class="link-arrow" href="https://www.rupp.edu.kh/" target="_blank" rel="noopener">
                   <span data-i18n="edu.link1">Visit RUPP</span> <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
@@ -473,9 +628,12 @@
             <li class="timeline__item" data-reveal>
               <span class="timeline__dot"></span>
               <div class="timeline__card">
-                <span class="timeline__tag" data-i18n="edu.tag2">Professional training</span>
+                <div class="timeline__top">
+                  <span class="timeline__tag" data-i18n="edu.tag2">Professional training</span>
+                  <span class="timeline__year" data-i18n="edu.y2">2022</span>
+                </div>
                 <h3>Master IT Center</h3>
-                <p data-i18n="edu.d2">Completed Visual Studio C# Programming Foundation &amp; OOP with Database.</p>
+                <p data-i18n="edu.d2">Visual Studio C# Programming Foundation &amp; OOP with Database.</p>
                 <a class="link-arrow" href="https://masteritlearnonline.com/" target="_blank" rel="noopener">
                   <span data-i18n="edu.link2">Visit Master IT</span> <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
@@ -485,9 +643,12 @@
             <li class="timeline__item" data-reveal>
               <span class="timeline__dot"></span>
               <div class="timeline__card">
-                <span class="timeline__tag" data-i18n="edu.tag3">Online course</span>
+                <div class="timeline__top">
+                  <span class="timeline__tag" data-i18n="edu.tag3">Online course</span>
+                  <span class="timeline__year" data-i18n="edu.y3">2023</span>
+                </div>
                 <h3>Reanmore.com</h3>
-                <p data-i18n="edu.d3">Completed the basic webpage languages: HTML, CSS and JavaScript.</p>
+                <p data-i18n="edu.d3">Basic webpage languages: HTML, CSS and JavaScript.</p>
                 <a class="link-arrow" href="https://reanmore.com/" target="_blank" rel="noopener">
                   <span data-i18n="edu.link3">Visit Reanmore</span> <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
@@ -497,15 +658,75 @@
             <li class="timeline__item" data-reveal>
               <span class="timeline__dot"></span>
               <div class="timeline__card">
-                <span class="timeline__tag" data-i18n="edu.tag4">2021</span>
+                <div class="timeline__top">
+                  <span class="timeline__tag" data-i18n="edu.tag4">Programming</span>
+                  <span class="timeline__year" data-i18n="edu.y4">2020</span>
+                </div>
                 <h3>ETEC Center</h3>
-                <p data-i18n="edu.d4">Completed the C &amp; C++ programming language course.</p>
+                <p data-i18n="edu.d4">C &amp; C++ programming language course.</p>
                 <a class="link-arrow" href="https://www.facebook.com/eteccenter/" target="_blank" rel="noopener">
                   <span data-i18n="edu.link4">Visit ETEC</span> <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
               </div>
             </li>
+
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__dot"></span>
+              <div class="timeline__card">
+                <div class="timeline__top">
+                  <span class="timeline__tag" data-i18n="edu.tag5">Secondary</span>
+                  <span class="timeline__year" data-i18n="edu.y5">2017 — 2020</span>
+                </div>
+                <h3>Hun Sen Kampong Phnom High School</h3>
+                <p data-i18n="edu.d5">High school diploma, Kandal Province.</p>
+              </div>
+            </li>
+
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__dot"></span>
+              <div class="timeline__card">
+                <div class="timeline__top">
+                  <span class="timeline__tag" data-i18n="edu.tag6">Secondary</span>
+                  <span class="timeline__year" data-i18n="edu.y6">2014 — 2017</span>
+                </div>
+                <h3>Prek Touch Secondary School</h3>
+                <p data-i18n="edu.d6">Lower secondary diploma, Kandal Province.</p>
+              </div>
+            </li>
           </ol>
+        </div>
+
+        <!-- Certificates -->
+        <h3 class="cert__title" data-reveal><span></span> <span data-i18n="edu.certs">Certificates</span></h3>
+        <div class="cert-grid">
+          <div class="cert" data-reveal>
+            <i class="fas fa-certificate"></i>
+            <div>
+              <h4 data-i18n="cert.1">C/C++ / OOP &amp; Project Courses</h4>
+              <span data-i18n="cert.1y">2021 · ETEC Center</span>
+            </div>
+          </div>
+          <div class="cert" data-reveal>
+            <i class="fas fa-certificate"></i>
+            <div>
+              <h4 data-i18n="cert.2">Foundation Year Course</h4>
+              <span data-i18n="cert.2y">2020 — 2021 · RUPP</span>
+            </div>
+          </div>
+          <div class="cert" data-reveal>
+            <i class="fas fa-certificate"></i>
+            <div>
+              <h4 data-i18n="cert.3">General Education — Grade 12</h4>
+              <span data-i18n="cert.3y">2017 — 2020</span>
+            </div>
+          </div>
+          <div class="cert" data-reveal>
+            <i class="fas fa-certificate"></i>
+            <div>
+              <h4 data-i18n="cert.4">Diploma — Grade 9</h4>
+              <span data-i18n="cert.4y">2014 — 2017</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -545,18 +766,18 @@
             <div class="socials">
               <a href="https://web.facebook.com/sony.vannet" target="_blank" rel="noopener" aria-label="Facebook"
                 class="social">
-                <img src="./assets/Facebook.png" alt="" loading="lazy" />
+                <img src="./assets/icons/Facebook.png" alt="" loading="lazy" />
               </a>
               <a href="https://t.me/SONY_Vannet" target="_blank" rel="noopener" aria-label="Telegram" class="social">
-                <img src="./assets/Telegram.png" alt="" loading="lazy" />
+                <img src="./assets/icons/Telegram.png" alt="" loading="lazy" />
               </a>
               <a href="http://linkedin.com/in/sony-vannet-5833262a1" target="_blank" rel="noopener"
                 aria-label="LinkedIn" class="social">
-                <img src="./assets/LinkedIn.png" alt="" loading="lazy" />
+                <img src="./assets/icons/LinkedIn.png" alt="" loading="lazy" />
               </a>
               <a href="https://www.tiktok.com/@sony_vannet" target="_blank" rel="noopener" aria-label="TikTok"
                 class="social">
-                <img src="./assets/Tiktok.png" alt="" loading="lazy" />
+                <img src="./assets/icons/Tiktok.png" alt="" loading="lazy" />
               </a>
             </div>
           </div>
@@ -606,8 +827,8 @@
   <button class="to-top" id="to-top" aria-label="Back to top" data-i18n-aria="aria.top"><i
       class="fas fa-arrow-up"></i></button>
 
-  <script src="i18n.js?v=20261130"></script>
-  <script src="script.js?v=20261130"></script>
+  <script src="js/modules/i18n.js?v=20261202g"></script>
+  <script type="module" src="js/main.js?v=20261202g"></script>
 </body>
 
 </html>
