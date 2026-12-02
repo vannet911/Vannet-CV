@@ -117,7 +117,6 @@
 .nav__link.is-active {
   color: #fff;
   background: var(--brand-700);
-  box-shadow: 0 10px 24px -12px var(--accent-600);
 }
 
 .nav__link.is-active i {
@@ -317,7 +316,6 @@
 .btn--primary {
   color: #fff;
   background: var(--brand-700);
-  box-shadow: 0 16px 34px -18px var(--accent-600);
 }
 
 .btn--primary::before {
@@ -334,10 +332,6 @@
   opacity: 1;
 }
 
-.btn--primary:hover {
-  box-shadow: 0 22px 44px -18px var(--gold-400);
-}
-
 .btn--ghost {
   color: var(--text);
   border: 1.5px solid var(--line-strong);
@@ -349,7 +343,6 @@
 .btn--ghost:hover {
   border-color: var(--accent-500);
   color: var(--accent-600);
-  box-shadow: var(--shadow-md);
 }
 
 .btn--block {
@@ -416,7 +409,6 @@
   border-radius: 48px;
   color: #fff;
   background: var(--brand-700);
-  box-shadow: 0 16px 30px -14px var(--accent-600);
   opacity: 0;
   visibility: hidden;
   transform: translateY(16px) scale(0.9);
