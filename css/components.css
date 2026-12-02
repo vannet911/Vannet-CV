@@ -44,25 +44,68 @@
   letter-spacing: -0.02em;
 }
 
+/* ---- Circular Seal mark ------------------------------------------------
+   A "V" inside a ring with an orbiting gold dot. Vector, so it stays crisp
+   at any size; colours come from tokens with a dark-theme override below.  */
 .brand__mark {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  color: #fff;
-  background: var(--brand-600);
-  box-shadow: 0 8px 20px -8px var(--accent-500);
+  /* one step up from the old 38px tile so the ring detail survives at nav size */
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
   transition: transform 0.4s var(--ease-spring);
+}
+
+.brand__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.brand__ring {
+  stroke: var(--brand-700);
+  transition: stroke 0.4s var(--ease-out);
+}
+
+.brand__v {
+  fill: var(--brand-700);
+  transition: fill 0.4s var(--ease-out);
+}
+
+.brand__orb {
+  fill: var(--gold-400);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+[data-theme="dark"] .brand__ring {
+  stroke: var(--accent-400);
+}
+
+[data-theme="dark"] .brand__v {
+  fill: var(--accent-400);
 }
 
 .brand:hover .brand__mark {
   transform: rotate(-8deg) scale(1.08);
 }
 
+.brand:hover .brand__orb {
+  transform: scale(1.35);
+}
+
 .brand__text {
   font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+/* second word sits lighter so the name stays the anchor */
+.brand__profile {
+  font-weight: 500;
+  opacity: 0.62;
 }
 
 .brand__dot {

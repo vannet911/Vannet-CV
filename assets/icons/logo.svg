@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <style>
+    /* Browsers fall back to the light palette if @media is unsupported. */
+    .ring { stroke: #14415a; }
+    .v    { fill:   #14415a; }
+    @media (prefers-color-scheme: dark) {
+      .ring { stroke: #38bdf8; }
+      .v    { fill:   #38bdf8; }
+    }
+  </style>
+  <rect width="40" height="40" rx="9" fill="none"/>
+  <circle class="ring" cx="20" cy="20" r="16.5" fill="none" stroke-width="2.6"/>
+  <path class="v" d="M11 13 L15.8 13 L20 25.5 L24.2 13 L29 13 L20 31 Z"/>
+  <circle cx="31" cy="9" r="3" fill="#e8b04b"/>
+</svg>
